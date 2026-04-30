@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tracy's Enchanted Debut</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(#fff0f5,#ffe4ec,#fff);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* INTRO SCREEN */
+#intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+#enterBtn{
+  margin-top:20px;
+  padding:12px 25px;
+  background:gold;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* HERO SLIDESHOW */
+header{
+  height:100vh;
+  position:relative;
+}
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1s;
+}
+.slide.active{ opacity:1; }
+
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+h1{
+  font-family:'Playfair Display';
+  font-size:50px;
+  text-shadow:0 0 15px gold;
+}
+
+/* CARDS */
+.card{
+  margin:30px auto;
+  padding:25px;
+  max-width:700px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.7);
+}
+
+/* GALLERY */
+.gallery{
+  column-count:3;
+}
+.gallery img{
+  width:100%;
+  margin-bottom:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* LIGHTBOX */
+#lightbox{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:90%;
+}
+
+/* CATEGORY */
+.category{
+  margin:40px auto;
+  max-width:800px;
+}
+.category ul{
+  columns:2;
+  text-align:left;
+}
+
+/* MUSIC */
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:gold;
+  border:none;
+  padding:15px;
+  border-radius:50%;
+}
+
+/* BUTTERFLY */
+.butterfly{
+  position:fixed;
+  top:100%;
+  animation:fly linear infinite;
+}
+@keyframes fly{
+  to{ transform:translateY(-120vh);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .gallery{ column-count:2; }
+  h1{ font-size:35px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>✨ Tracy's Debut ✨</h1>
+  <p>Tap to enter the enchanted night</p>
+  <button id="enterBtn">Enter</button>
+</div>
+
+<!-- HERO -->
+<header>
+  <div class="slide active" style="background-image:url('cover.jpg')"></div>
+  <div class="slide" style="background-image:url('photo1.jpg')"></div>
+  <div class="slide" style="background-image:url('photo2.jpg')"></div>
+
+  <div class="overlay">
+    <h1>TRACY RODRIGUEZ</h1>
+    <p>May 17, 2026 • 5:00 PM</p>
+    <p>Sunrise & Sunset, Calatagan Batangas</p>
+  </div>
+</header>
+
+<section class="card">
+  <h2>👗 Dress Code</h2>
+  <p>Elegant Garden Formal</p>
+
+  <h2>🎨 Color Palette</h2>
+  <p>Blush Pink • Rose • White • Gold</p>
+</section>
+
+<section class="card">
+  <h2>📍 Location</h2>
+  <iframe src="https://maps.google.com/maps?q=calatagan%20batangas&t=&z=13&ie=UTF8&iwloc=&output=embed"
+  width="100%" height="250" style="border:0;"></iframe>
+</section>
+
+<section>
+  <h2>📸 Gallery</h2>
+  <div class="gallery">
+    <img src="photo1.jpg"><img src="photo2.jpg"><img src="photo3.jpg">
+    <img src="photo4.jpg"><img src="photo5.jpg"><img src="photo6.jpg">
+    <img src="photo7.jpg"><img src="photo8.jpg"><img src="photo9.jpg">
+    <img src="photo10.jpg"><img src="photo11.jpg"><img src="photo12.jpg">
+    <img src="photo13.jpg"><img src="photo14.jpg"><img src="photo15.jpg">
+    <img src="photo16.jpg"><img src="photo17.jpg"><img src="photo18.jpg">
+    <img src="photo19.jpg"><img src="photo20.jpg">
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightImg">
+</div>
+
+<!-- CATEGORIES -->
+<div class="category"><h2>🌹 18 Roses</h2><ul>
+<li>Replace with names</li>
+</ul></div>
+
+<div class="category"><h2>🕯 18 Candles</h2><ul>
+<li>Replace with names</li>
+</ul></div>
+
+<div class="category"><h2>💄 18 Makeups</h2><ul><li>...</li></ul></div>
+<div class="category"><h2>👜 18 Bags</h2><ul><li>...</li></ul></div>
+<div class="category"><h2>👡 18 Sandals</h2><ul><li>...</li></ul></div>
+<div class="category"><h2>💖 18 Pink Stuff</h2><ul><li>...</li></ul></div>
+<div class="category"><h2>💸 18 Bills</h2><ul><li>...</li></ul></div>
+<div class="category"><h2>💃 18 Dance</h2><ul><li>...</li></ul></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<script>
+/* ENTER */
+document.getElementById("enterBtn").onclick = ()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("music").play();
+}
+
+/* SLIDESHOW */
+let slides=document.querySelectorAll(".slide");
+let i=0;
+setInterval(()=>{
+  slides[i].classList.remove("active");
+  i=(i+1)%slides.length;
+  slides[i].classList.add("active");
+},4000);
+
+/* LIGHTBOX */
+document.querySelectorAll(".gallery img").forEach(img=>{
+  img.onclick=()=>{
+    document.getElementById("lightbox").style.display="flex";
+    document.getElementById("lightImg").src=img.src;
+  }
+});
+
+/* MUSIC */
+function toggleMusic(){
+  let m=document.getElementById("music");
+  m.paused ? m.play() : m.pause();
+}
+
+/* BUTTERFLIES */
+setInterval(()=>{
+  let b=document.createElement("div");
+  b.className="butterfly";
+  b.innerHTML="🦋";
+  b.style.left=Math.random()*100+"vw";
+  b.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),10000);
+},900);
+</script>
+
+</body>
+</html>
